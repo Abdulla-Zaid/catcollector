@@ -1,0 +1,22 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Cats List</h1>
+{% for cat in cats %}
+<div class="card">
+  <a href="{% url 'detail' cat.id %}">
+    <div class="card-content">
+      <span class="card-title"> {{cat.name}} </span>
+      <p>Breed: {{cat.breed}}</p>
+      <p>Description: {{cat.desctiption}}</p>
+
+      {% if cat.age > 0 %}
+      <p>Age: {{cat.age}}</p>
+      {% else %}
+      <p>Age: Kitten</p>
+      {% endif %} {% load static %}
+    </div>
+  </a>
+  <div>
+    <img src="{% static cat.image|cut:'main_app/static' %}" alt="Cat image" />
+  </div>
+</div>
+{% endfor %} {% endblock %}
